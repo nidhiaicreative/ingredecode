@@ -1,7 +1,7 @@
 type Props = { code: string; message: string; onRetry: () => void };
 
 const FRIENDLY: Record<string, string> = {
-  config: "The decoder isn't configured yet. Add the Mesh API credentials and try again.",
+  config: "The decoder isn't configured yet. Add GEMINI_API_KEY to your .env file and try again.",
   network: "We couldn't reach the decoder. Please try again.",
   rate_limited: "Too many requests right now. Give it a moment.",
   upstream: "The decoder had trouble responding. Please try again.",

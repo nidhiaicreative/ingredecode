@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import type { EvidenceLevel } from "./schema";
+import type { EvidenceLevel, IngredientSuitability } from "./schema";
 
 type Props = {
   name: string;
@@ -7,28 +7,35 @@ type Props = {
   purpose: string;
   safety_note: string;
   evidence_level: EvidenceLevel;
+  suitability: IngredientSuitability;
 };
 
-const EVIDENCE_STYLE: Record<
-  EvidenceLevel,
-  { card: string; badge: string }
+const SUITABILITY_STYLE: Record<
+  IngredientSuitability,
+  { card: string; badge: string; label: string }
 > = {
-  strong: {
+  safe: {
     card: "bg-tint-safe-bg border-tint-safe-border",
     badge: "bg-tint-safe-bg text-tint-safe-fg border-tint-safe-border",
+    label: "SAFE / OK",
   },
   moderate: {
-    card: "bg-tint-moderate-bg border-tint-moderate-border",
-    badge: "bg-tint-moderate-bg text-tint-moderate-fg border-tint-moderate-border",
+    card: "bg-[#fef9e7] border-[#ead788]",
+    badge: "bg-[#fdf3c7] text-[#7a5d00] border-[#e4cb6a]",
+    label: "MODERATE",
   },
-  limited: {
-    card: "bg-tint-caution-bg border-tint-caution-border",
-    badge: "bg-tint-caution-bg text-tint-caution-fg border-tint-caution-border",
-  },
-  unclear: {
+  limit: {
     card: "bg-tint-avoid-bg border-tint-avoid-border",
     badge: "bg-tint-avoid-bg text-tint-avoid-fg border-tint-avoid-border",
+    label: "LIMIT / AVOID",
   },
+};
+
+const EVIDENCE_LABEL: Record<EvidenceLevel, string> = {
+  strong: "Strong",
+  moderate: "Moderate",
+  limited: "Limited",
+  unclear: "Unclear",
 };
 
 export function IngredientCard({
@@ -37,8 +44,9 @@ export function IngredientCard({
   purpose,
   safety_note,
   evidence_level,
+  suitability,
 }: Props) {
-  const style = EVIDENCE_STYLE[evidence_level];
+  const style = SUITABILITY_STYLE[suitability];
   return (
     <article
       className={cn(
@@ -55,11 +63,11 @@ export function IngredientCard({
         </div>
         <span
           className={cn(
-            "shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider",
+            "shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider",
             style.badge,
           )}
         >
-          {evidence_level}
+          {style.label}
         </span>
       </div>
       <dl className="mt-4 space-y-3 text-sm">
@@ -76,6 +84,9 @@ export function IngredientCard({
           <dd className="mt-0.5 leading-relaxed text-foreground">{safety_note}</dd>
         </div>
       </dl>
+      <p className="mt-4 border-t border-black/5 pt-2.5 text-[11px] text-muted-foreground">
+        Evidence: {EVIDENCE_LABEL[evidence_level]}
+      </p>
     </article>
   );
 }

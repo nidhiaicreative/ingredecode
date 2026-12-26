@@ -11,8 +11,8 @@ export function Hero() {
         <span className="italic text-primary">before it&rsquo;s inside you.</span>
       </h1>
       <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-        Paste any confusing ingredient list &mdash; food, skincare, or medicine &mdash;
-        and get a calm, evidence-based breakdown in seconds.
+        Paste any ingredient list &mdash; or snap a photo of the label &mdash; for
+        food, skincare, or medicine, and get a calm, evidence-based breakdown in seconds.
       </p>
     </section>
   );
