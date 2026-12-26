@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import type { HealthCategory } from "./schema";
+import type { HealthCategory, ProductType } from "./schema";
+import { getFrequencyGuide } from "./suitability";
 
 const CATEGORY_META: Record<
   HealthCategory,
@@ -28,11 +29,16 @@ const CATEGORY_META: Record<
   },
 };
 
-type Props = { score: number; category: HealthCategory };
+type Props = {
+  score: number;
+  category: HealthCategory;
+  productType?: ProductType;
+};
 
-export function HealthMeter({ score, category }: Props) {
+export function HealthMeter({ score, category, productType = "food" }: Props) {
   const meta = CATEGORY_META[category];
   const pct = Math.max(0, Math.min(100, score));
+  const frequency = getFrequencyGuide(pct, productType);
   const [fill, setFill] = useState(0);
 
   useEffect(() => {
@@ -64,7 +70,7 @@ export function HealthMeter({ score, category }: Props) {
           }}
         />
       </div>
-      <div className="mt-4">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
         <span
           className={cn(
             "inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium",
@@ -73,6 +79,20 @@ export function HealthMeter({ score, category }: Props) {
         >
           {meta.label}
         </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+            How often?
+          </span>
+          <span
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium",
+              frequency.chipClass,
+            )}
+          >
+            <span aria-hidden>{frequency.emoji}</span>
+            <span>{frequency.label}</span>
+          </span>
+        </div>
       </div>
     </div>
   );
